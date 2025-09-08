@@ -1,0 +1,36 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build Plugin (Maven)", // プラグインをビルドするタスク
+            "type": "shell",
+            "command": "mvn clean package",
+            "group": {
+                "kind": "build",
+                "isDefault": true // Ctrl+Shift+B で呼び出せるようにする
+            },
+            "problemMatcher": [],
+            "detail": "Maven clean package command for plugin build"
+        },
+        {
+            "label": "Run Paper Server", // PaperMCテストサーバーを起動するタスク
+            "type": "shell",
+            // ★重要: java -jar に続くサーバーJARファイル名（paper.jar）は、
+            // あなたが `run` フォルダに置いたファイル名に正確に置き換えてください。
+            // 例: paper-1.20.1.jar を置いた場合は、"paper-1.20.1.jar" とします。
+            "command": "java -Xms1G -Xmx2G -jar paper.jar --nogui", 
+            "options": {
+                // ★重要: cwd は、サーバーJARファイルが置かれている `run` フォルダのパスを指します。
+                "cwd": "${workspaceFolder}/run" 
+            },
+            "group": "none", // ビルドグループに含めない
+            "problemMatcher": [],
+            "detail": "Start PaperMC server for testing",
+            "isBackground": true, // サーバーをバックグラウンドで実行し、ターミナルを占有しないようにする
+            "presentation": {
+                "reveal": "always", // 常にターミナルを表示
+                "panel": "new"     // 新しいターミナルパネルで実行する
+            }
+        }
+    ]
+}
