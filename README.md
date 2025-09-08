@@ -1,0 +1,2 @@
+# economy
+Minecraft paper plugin.
