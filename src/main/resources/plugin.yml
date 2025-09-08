@@ -1,0 +1,36 @@
+name: economys
+version: '1.0'
+main: com.Bluehat_R.economys.EconomyPlugin
+api-version: 1.20 # 使っているPaperサーバーのMinecraftバージョンに合わせるよ
+
+commands:
+  pay:
+    description: プレイヤーにお金を送金します。
+    usage: /<command> <プレイヤー名> <金額>
+    permission: economys.pay
+    permission-message: このコマンドを実行する権限がありません。
+  money:
+    description: 自分の所持金を確認します。
+    usage: /<command>
+    permission: economys.money
+    permission-message: このコマンドを実行する権限がありません。
+  accept:
+    description: 取引リクエストを承認します。
+    usage: /<command>
+    permission: economys.trade.accept
+    permission-message: 取引リクエストを承認する権限がありません。
+  ranking:
+    description: 所持金ランキングを表示します。
+    usage: /<command>
+    permission: economys.ranking
+    permission-message: このコマンドを実行する権限がありません。
+  auction:
+    description: アイテムをオークションに出品します。
+    usage: /<command> [個数] [金額] [時間(秒)]
+    permission: economys.auction
+    permission-message: このコマンドを実行する権限がありません。
+  bid:
+    description: オークションに入札します。
+    usage: /<command> [金額]
+    permission: economys.bid
+    permission-message: このコマンドを実行する権限がありません。
